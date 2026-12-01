@@ -1,0 +1,52 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: red-gauge-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Tests, build and contract validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install locked JavaScript dependencies
+        run: npm ci
+
+      - name: Run contract, receipt and wallet tests
+        run: npm test
+
+      - name: Build production frontend
+        run: npm run build
+
+      - name: Install pinned GenLayer linter
+        run: python -m pip install --disable-pip-version-check genvm-linter==0.11.0
+
+      - name: Lint and validate Intelligent Contract
+        env:
+          GENVM_VERSION: v0.2.16
+        run: genvm-lint check contracts/red_gauge.py

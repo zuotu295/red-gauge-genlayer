@@ -2,7 +2,7 @@
   "name": "red-gauge",
   "version": "1.0.0",
   "scripts": {
-    "test": "python3 -m unittest discover -s tests && node --test tests/wallet.test.mjs",
+    "test": "python3 -m unittest discover -s tests && node --test tests/receipt.test.mjs tests/wallet.test.mjs",
     "live": "node scripts/live.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "build": "vite build --base=./",

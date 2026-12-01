@@ -2,6 +2,7 @@ import "./style.css";
 import { getAddress, isAddress } from "viem";
 import * as wallet from "./wallet.js";
 import config from "./deployment.json";
+import { inspectReceipt } from "./receipt.js";
 
 const $ = (id) => document.getElementById(id);
 const dialog = $("dialog");
@@ -142,13 +143,22 @@ function confirm(method, args, job, title) {
       $("counter").scrollIntoView({ block: "start" });
       feedback("Submitted. Waiting for consensus and finalization…", hash);
       const receipt = await wallet.reader.waitForTransactionReceipt({ hash, status: "FINALIZED", interval: 4000, retries: 100 });
-      if (![7, "FINALIZED"].includes(receipt.status) && receipt.status_name !== "FINALIZED")
+      const outcome = inspectReceipt(receipt);
+      if (!outcome.finalized)
         throw Error("Transaction finalization could not be confirmed.");
-      const receipts = [receipt.consensus_data?.leader_receipt].flat();
-      const leader = receipts.find(item => item?.mode === "leader") ?? receipts[0];
-      if (leader?.execution_result !== "SUCCESS") {
+      if (outcome.consensus !== "MAJORITY_AGREE") {
+        const refreshed = await load(job.packer, job.reference, true);
+        feedback(
+          refreshed
+            ? `Finalized · ${outcome.consensus}. MAJORITY_AGREE was not reached; latest chain state reloaded. No successful transition is reported.`
+            : `Finalized · ${outcome.consensus}. MAJORITY_AGREE was not reached; latest chain state could not be confirmed. Do not resubmit yet.`,
+          hash,
+        );
+        return;
+      }
+      if (outcome.execution !== "SUCCESS") {
         needsReadback.delete(job.packer.toLowerCase() + ":" + job.reference);
-        const code = leader?.result?.payload?.readable ?? leader?.result?.payload;
+        const code = outcome.leader?.result?.payload?.readable ?? outcome.leader?.result?.payload;
         feedback("Finalized · execution failed. " + (reasons[code] || "Inspect the transaction for its reason."), hash);
         return;
       }

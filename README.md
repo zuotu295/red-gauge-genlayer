@@ -34,3 +34,11 @@ GENVM_VERSION=v0.2.16 genvm-lint check contracts/red_gauge.py
 The deployed source declares its exact SDK dependency. The lint log was recorded with genvm-linter 0.11.0. The verifiers check Stable Studionet (61999), official RPC source bytes, execution outcomes and latest-final records.
 
 For a new acceptance deployment, use `STUDIO_SIGNERS=ephemeral npm run live` or set distinct funded `STUDIO_OWNER_KEY` and `STUDIO_DELEGATE_KEY` in the process environment. Browser Demo keys are generated and used only in the current session. Connect Wallet uses the selected injected wallet for external signatures. The app only persists public transaction hashes and the record keys that locate them.
+
+## Transaction acceptance
+
+The browser reports a write as successful only after the receipt is **FINALIZED**, its consensus result is **MAJORITY_AGREE**, and the leader execution result is **SUCCESS**. A finalized receipt without majority agreement is not treated as a successful state transition; the app attempts a latest-final state readback and asks the operator not to resubmit while the outcome remains unconfirmed. The receipt-gate unit tests run with `npm test`.
+
+## Continuous checks
+
+GitHub Actions runs the Python contract tests, browser receipt and wallet tests, production build, and pinned GenLayer contract lint/SDK validation on pushes to `main` and pull requests targeting `main`. Live Studionet transaction verification remains a separately invoked acceptance check because it depends on the public RPC and funded test accounts.
