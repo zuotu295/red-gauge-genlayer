@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172d27">
+<title>Red Gauge — The dispatch counter</title>
+<meta name="description" content="Check a sealed mailpiece against independently verified Royal Mail limits before releasing it.">
+</head>
+<body>
+<header><a class="brand" href="./"><span>RG</span> Red Gauge</a><button id="wallet">Connect Wallet</button></header>
+<main>
+<section class="hero">
+  <div class="poster">
+    <p class="kicker">THE DISPATCH COUNTER</p>
+    <h1>Through<br> the slot?</h1>
+    <p>Check a sealed mailpiece against Royal Mail's published format limits before it leaves your hands.</p>
+    <div class="actions"><a class="button primary" href="#counter">Inspect a mailpiece ↓</a><button id="lodge">Lodge a mailpiece</button></div>
+  </div>
+</section>
+<section id="counter" class="counter">
+  <div class="section-title"><div><p class="kicker">MAILPIECE INSPECTION</p><h2>The format gauge</h2></div><span class="network">● Stable Studionet</span></div>
+  <div class="actions records"><button id="pass">Dispatched example</button><button id="fail">Held example</button><button id="find">Find a record</button></div>
+  <p id="feedback" role="status" aria-live="polite"></p>
+  <div class="desk">
+    <section class="gauge" aria-labelledby="gauge-title">
+      <div class="gauge-head"><h3 id="gauge-title">Measurement plate</h3><button id="toggle" hidden>Compare other format</button></div>
+      <div id="plate" class="plate"><p>Load a finalized record to use the gauge.</p></div>
+      <div id="scales" class="scales"></div>
+    </section>
+    <section id="record" class="ticket" aria-label="Dispatch record"><h3>Dispatch slip</h3><p>Open a verified example or find a mailpiece by packer address and reference.</p></section>
+  </div>
+</section>
+</main>
+<footer><span>Red Gauge</span><a href="https://github.com/zuotu295/red-gauge-genlayer">Source and evidence ↗</a></footer>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>

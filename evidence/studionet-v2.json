@@ -1,0 +1,422 @@
+{
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "sourceFile": "contracts/red_gauge.py",
+  "sourceSha256": "df4489cf65680f0cd40e114dcb4e017683b98db971df0364ca2215760a0f90ef",
+  "owner": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+  "delegate": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+  "steps": {
+    "deployment": {
+      "method": "deploy",
+      "args": [],
+      "sender": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+      "feeDeposit": "100000000000010352",
+      "hash": "0xf15d0f32e797703cfd1d7cf45067d17250a445adf6fd4589c761b755a93aba41",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "readback": {
+        "address": "0x68203b8DdB8fdE9b181Cc5DBEFa58A486c97f7b5",
+        "sourceVerified": true
+      },
+      "verified": true
+    },
+    "counter-ready-lodge": {
+      "method": "lodge",
+      "args": [
+        "counter-ready",
+        "0x3057BFecDAE85Da5A04f1c7d209B2121F73B1AC1",
+        "LETTER",
+        240,
+        165,
+        5,
+        100
+      ],
+      "sender": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+      "feeDeposit": "100000000000010352",
+      "hash": "0x1fffe3af1bcc54378cb4a3a886b7cec6833331f29c17a4e28c10eb80b8b93357",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          5,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "counter-ready",
+        "state": "LODGED",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "wrong-dispatcher": {
+      "method": "gauge",
+      "args": [
+        "0x8d6954e854A54EBd769d9b90b4E18C05A33a3FdB",
+        "counter-ready"
+      ],
+      "sender": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+      "feeDeposit": "100000000000010352",
+      "expectedError": "DISPATCHER_REQUIRED",
+      "hash": "0xfab8336e2540362a5edcc88161d4cbd2a760ea63bc6afad9e77ebbf5f1913171",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "ERROR",
+      "error": "{\"raw\":\"AURJU1BBVENIRVJfUkVRVUlSRUQ=\",\"status\":\"rollback\",\"payload\":\"DISPATCHER_REQUIRED\"}",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          5,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "counter-ready",
+        "state": "LODGED",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "counter-ready-gauge": {
+      "method": "gauge",
+      "args": [
+        "0x8d6954e854A54EBd769d9b90b4E18C05A33a3FdB",
+        "counter-ready"
+      ],
+      "sender": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+      "feeDeposit": "100000000000010352",
+      "hash": "0x5b3dbfc70ff9fb8af42dee4bd94db2606ed74b9a2098080982be94adbf6c68ce",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          5,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "exceeded": [],
+        "limits": {
+          "LARGE_LETTER": [
+            353,
+            250,
+            25,
+            750
+          ],
+          "LETTER": [
+            240,
+            165,
+            5,
+            100
+          ]
+        },
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "counter-ready",
+        "source": "https://www.postoffice.co.uk/mail/royalmail-uk-1st-class-delivery",
+        "state": "CLEARED",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "dispatch": {
+      "method": "dispatch",
+      "args": [
+        "0x8d6954e854A54EBd769d9b90b4E18C05A33a3FdB",
+        "counter-ready"
+      ],
+      "sender": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+      "feeDeposit": "100000000000010352",
+      "hash": "0x417d922a0895e7a00b377e2da0109f2e62215947ca3b1fed31fd86f21e699e01",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          5,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "exceeded": [],
+        "limits": {
+          "LARGE_LETTER": [
+            353,
+            250,
+            25,
+            750
+          ],
+          "LETTER": [
+            240,
+            165,
+            5,
+            100
+          ]
+        },
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "counter-ready",
+        "source": "https://www.postoffice.co.uk/mail/royalmail-uk-1st-class-delivery",
+        "state": "DISPATCHED",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "counter-ready-rejected-dispatch": {
+      "method": "dispatch",
+      "args": [
+        "0x8d6954e854A54EBd769d9b90b4E18C05A33a3FdB",
+        "counter-ready"
+      ],
+      "sender": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+      "feeDeposit": "100000000000010352",
+      "expectedError": "NOT_CLEARED",
+      "hash": "0x4a66a95668f7e04ea5f9ca793c3e9c5e27dc10dfdcad5c808d138687afd1ffdd",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "ERROR",
+      "error": "{\"raw\":\"AU5PVF9DTEVBUkVE\",\"status\":\"rollback\",\"payload\":\"NOT_CLEARED\"}",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          5,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "exceeded": [],
+        "limits": {
+          "LARGE_LETTER": [
+            353,
+            250,
+            25,
+            750
+          ],
+          "LETTER": [
+            240,
+            165,
+            5,
+            100
+          ]
+        },
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "counter-ready",
+        "source": "https://www.postoffice.co.uk/mail/royalmail-uk-1st-class-delivery",
+        "state": "DISPATCHED",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "thick-envelope-lodge": {
+      "method": "lodge",
+      "args": [
+        "thick-envelope",
+        "0x3057BFecDAE85Da5A04f1c7d209B2121F73B1AC1",
+        "LETTER",
+        240,
+        165,
+        6,
+        100
+      ],
+      "sender": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+      "feeDeposit": "100000000000010352",
+      "hash": "0x767a9d41c6bbc5dd48bca105b9ed31cb71cfe74f563887779736e8d7e8dca2ea",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          6,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "thick-envelope",
+        "state": "LODGED",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "thick-envelope-gauge": {
+      "method": "gauge",
+      "args": [
+        "0x8d6954e854A54EBd769d9b90b4E18C05A33a3FdB",
+        "thick-envelope"
+      ],
+      "sender": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+      "feeDeposit": "100000000000010352",
+      "hash": "0x2ae9e8199cee0ffe9635a3e25f9608aa32f63abd85a192a9428e109d5ec5c60e",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          6,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "exceeded": [
+          "depth"
+        ],
+        "limits": {
+          "LARGE_LETTER": [
+            353,
+            250,
+            25,
+            750
+          ],
+          "LETTER": [
+            240,
+            165,
+            5,
+            100
+          ]
+        },
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "thick-envelope",
+        "source": "https://www.postoffice.co.uk/mail/royalmail-uk-1st-class-delivery",
+        "state": "HELD",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "thick-envelope-rejected-dispatch": {
+      "method": "dispatch",
+      "args": [
+        "0x8d6954e854A54EBd769d9b90b4E18C05A33a3FdB",
+        "thick-envelope"
+      ],
+      "sender": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+      "feeDeposit": "100000000000010352",
+      "expectedError": "NOT_CLEARED",
+      "hash": "0x9eb43c43881b5d0fb24157b125577e04b0fb50ccf23347b8878482711318cd6e",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "ERROR",
+      "error": "{\"raw\":\"AU5PVF9DTEVBUkVE\",\"status\":\"rollback\",\"payload\":\"NOT_CLEARED\"}",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          6,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "exceeded": [
+          "depth"
+        ],
+        "limits": {
+          "LARGE_LETTER": [
+            353,
+            250,
+            25,
+            750
+          ],
+          "LETTER": [
+            240,
+            165,
+            5,
+            100
+          ]
+        },
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "thick-envelope",
+        "source": "https://www.postoffice.co.uk/mail/royalmail-uk-1st-class-delivery",
+        "state": "HELD",
+        "tier": "LETTER"
+      },
+      "verified": true
+    }
+  },
+  "faucet": {
+    "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb": "0xad461ae7f6fbd1b8877013b0b0abde543710d4d72034bd05f3fc7664a117c606",
+    "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1": "0xf5e9e497fc3cb1e2c0362c31ac3f94987174d283ff57875f3b6f8116f4fd80b4"
+  },
+  "address": "0x68203b8DdB8fdE9b181Cc5DBEFa58A486c97f7b5",
+  "finalReadbacks": [
+    {
+      "method": "get_consignment",
+      "args": [
+        "0x8d6954e854A54EBd769d9b90b4E18C05A33a3FdB",
+        "counter-ready"
+      ],
+      "snapshot": {
+        "actual": [
+          240,
+          165,
+          5,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "exceeded": [],
+        "limits": {
+          "LARGE_LETTER": [
+            353,
+            250,
+            25,
+            750
+          ],
+          "LETTER": [
+            240,
+            165,
+            5,
+            100
+          ]
+        },
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "counter-ready",
+        "source": "https://www.postoffice.co.uk/mail/royalmail-uk-1st-class-delivery",
+        "state": "DISPATCHED",
+        "tier": "LETTER"
+      }
+    },
+    {
+      "method": "get_consignment",
+      "args": [
+        "0x8d6954e854A54EBd769d9b90b4E18C05A33a3FdB",
+        "thick-envelope"
+      ],
+      "snapshot": {
+        "actual": [
+          240,
+          165,
+          6,
+          100
+        ],
+        "dispatcher": "0x3057bfecdae85da5a04f1c7d209b2121f73b1ac1",
+        "exceeded": [
+          "depth"
+        ],
+        "limits": {
+          "LARGE_LETTER": [
+            353,
+            250,
+            25,
+            750
+          ],
+          "LETTER": [
+            240,
+            165,
+            5,
+            100
+          ]
+        },
+        "packer": "0x8d6954e854a54ebd769d9b90b4e18c05a33a3fdb",
+        "reference": "thick-envelope",
+        "source": "https://www.postoffice.co.uk/mail/royalmail-uk-1st-class-delivery",
+        "state": "HELD",
+        "tier": "LETTER"
+      }
+    }
+  ]
+}

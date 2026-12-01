@@ -1,0 +1,22 @@
+{
+  "name": "red-gauge",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests && node --test tests/wallet.test.mjs",
+    "live": "node scripts/live.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
+    "build": "vite build --base=./",
+    "dev": "vite",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "export:dispatch": "node scripts/export-dispatch.mjs"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "genlayer-js": "2.0.0",
+    "viem": "2.57.8"
+  },
+  "devDependencies": {
+    "vite": "8.3.5"
+  }
+}

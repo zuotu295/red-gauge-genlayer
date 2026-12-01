@@ -1,0 +1,2 @@
+df4489cf65680f0cd40e114dcb4e017683b98db971df0364ca2215760a0f90ef  contracts/red_gauge.py
+{"ok":true,"lint":{"ok":true,"passed":3},"validate":{"ok":true,"contract":"RedGauge","methods":4,"view_methods":1,"write_methods":3,"ctor_params":0}}

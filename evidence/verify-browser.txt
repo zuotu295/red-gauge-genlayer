@@ -1,0 +1,7 @@
+browser-pass-mx4q189r lodge FINALIZED SUCCESS 0x1a479600f45131f2a1f37688dda992e8ee87c2d669ec88071cf1420f239cfa10
+browser-pass-mx4q189r gauge FINALIZED SUCCESS 0x6565735b44fbf378b2ee88fd43f6d28b4f113f8df721fdbca5d7cf12144221c6
+browser-pass-mx4q189r dispatch FINALIZED SUCCESS 0x43a34ebe82eec6767366f85c5b92bc0b3160fa9d4be21a69085983a63a264715
+browser-pass-mx4q189r latest-final DISPATCHED []
+browser-fail-mx4q4081 lodge FINALIZED SUCCESS 0xcca64740bb5edd836380216ef40e408f3aa634be30b2821f2ca96494093efc48
+browser-fail-mx4q4081 gauge FINALIZED SUCCESS 0x5c669a5aa070c2beedd182ee89c2d81a44f48fea4251e123f57a1571899a656f
+browser-fail-mx4q4081 latest-final HELD [ 'depth' ]

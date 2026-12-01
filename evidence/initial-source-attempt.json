@@ -1,0 +1,102 @@
+{
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "sourceFile": "contracts/red_gauge.py",
+  "sourceSha256": "0f86c50632f5672b08c70789c123a0e0e12d44fe3d8a08a035e3c171f03bd4d5",
+  "owner": "0xc3d6d76fe1bdc9c80be3c93e493200e731b598b4",
+  "delegate": "0xa3ed577db8d841818e3beb8328cd199bf9351b4a",
+  "steps": {
+    "deployment": {
+      "method": "deploy",
+      "args": [],
+      "sender": "0xc3d6d76fe1bdc9c80be3c93e493200e731b598b4",
+      "feeDeposit": "100000000000010352",
+      "hash": "0x346df1e42a8e3e47f468a0543b90eb6efe833f596434e70908ca169ca28953df",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "readback": {
+        "address": "0xAa0d6E24Bff3b36EA0777E8069EF29c418476e7a",
+        "sourceVerified": true
+      },
+      "verified": true
+    },
+    "counter-ready-lodge": {
+      "method": "lodge",
+      "args": [
+        "counter-ready",
+        "0xa3ED577Db8D841818e3Beb8328CD199bf9351B4a",
+        "LETTER",
+        240,
+        165,
+        5,
+        100
+      ],
+      "sender": "0xc3d6d76fe1bdc9c80be3c93e493200e731b598b4",
+      "feeDeposit": "100000000000010352",
+      "hash": "0x09a0ff37326989d24098d3808357ca71dd029e88d13702211e24aeb7a56711c4",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          5,
+          100
+        ],
+        "dispatcher": "0xa3ed577db8d841818e3beb8328cd199bf9351b4a",
+        "packer": "0xc3d6d76fe1bdc9c80be3c93e493200e731b598b4",
+        "reference": "counter-ready",
+        "state": "LODGED",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "wrong-dispatcher": {
+      "method": "gauge",
+      "args": [
+        "0xc3d6d76fE1Bdc9c80BE3C93e493200E731b598B4",
+        "counter-ready"
+      ],
+      "sender": "0xc3d6d76fe1bdc9c80be3c93e493200e731b598b4",
+      "feeDeposit": "100000000000010352",
+      "expectedError": "DISPATCHER_REQUIRED",
+      "hash": "0xb62d779c94d6afc0cbbe535bb789a6b0436b6d4c9e17831041839ed4288c782a",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "ERROR",
+      "error": "{\"raw\":\"AURJU1BBVENIRVJfUkVRVUlSRUQ=\",\"status\":\"rollback\",\"payload\":\"DISPATCHER_REQUIRED\"}",
+      "readback": {
+        "actual": [
+          240,
+          165,
+          5,
+          100
+        ],
+        "dispatcher": "0xa3ed577db8d841818e3beb8328cd199bf9351b4a",
+        "packer": "0xc3d6d76fe1bdc9c80be3c93e493200e731b598b4",
+        "reference": "counter-ready",
+        "state": "LODGED",
+        "tier": "LETTER"
+      },
+      "verified": true
+    },
+    "counter-ready-gauge": {
+      "method": "gauge",
+      "args": [
+        "0xc3d6d76fE1Bdc9c80BE3C93e493200E731b598B4",
+        "counter-ready"
+      ],
+      "sender": "0xa3ed577db8d841818e3beb8328cd199bf9351b4a",
+      "feeDeposit": "100000000000010352",
+      "hash": "0xd34db1ab3a604e8aaece463947672a424b3abcac6ef302f392aadaeecbec07a9"
+    }
+  },
+  "faucet": {
+    "0xc3d6d76fe1bdc9c80be3c93e493200e731b598b4": "0x999c915c280a076d6ac08de28ca06fa89fb1f7eb5ab73e64b61684dfc4281e4e",
+    "0xa3ed577db8d841818e3beb8328cd199bf9351b4a": "0xa89bb03e37859a15338954b883be08fb0b5ac01ffcc1f5e9c453a4696819df02"
+  },
+  "address": "0xAa0d6E24Bff3b36EA0777E8069EF29c418476e7a",
+  "finalReadbacks": []
+}
