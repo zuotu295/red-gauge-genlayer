@@ -41,4 +41,4 @@ The browser reports a write as successful only after the receipt is **FINALIZED*
 
 ## Continuous checks
 
-GitHub Actions runs the Python contract tests, browser receipt and wallet tests, production build, and pinned GenLayer contract lint/SDK validation on pushes to `main` and pull requests targeting `main`. Live Studionet transaction verification remains a separately invoked acceptance check because it depends on the public RPC and funded test accounts.
+GitHub Actions runs the Python contract tests, browser receipt and wallet tests, production build, and pinned GenLayer contract lint/SDK validation on pushes to `main` and pull requests targeting `main`. Live Studionet transaction verification remains a separately invoked acceptance check because it depends on the public RPC and funded test accounts. On a successful push to `main` by `zuotu295`, the verified production artifact is published to the `gh-pages` branch.

@@ -43,6 +43,14 @@ jobs:
       - name: Build production frontend
         run: npm run build
 
+      - name: Preserve verified production build
+        uses: actions/upload-artifact@v4
+        with:
+          name: red-gauge-dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Install pinned GenLayer linter
         run: python -m pip install --disable-pip-version-check genvm-linter==0.11.0
 
@@ -50,3 +58,40 @@ jobs:
         env:
           GENVM_VERSION: v0.2.16
         run: genvm-lint check contracts/red_gauge.py
+
+  deploy:
+    name: Publish verified GitHub Pages build
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor == 'zuotu295'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Check out published branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+
+      - name: Download verified production build
+        uses: actions/download-artifact@v4
+        with:
+          name: red-gauge-dist
+          path: dist
+
+      - name: Publish to GitHub Pages branch
+        run: |
+          rm -rf assets index.html .nojekyll
+          cp -R dist/. .
+          rm -rf dist
+          touch .nojekyll
+          git config user.name "zuotu295"
+          git config user.email "345997853+zuotu295@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Production build is unchanged."
+            exit 0
+          fi
+          git commit -m "Publish Red Gauge production build"
+          git push origin HEAD:gh-pages
